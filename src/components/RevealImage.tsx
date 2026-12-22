@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 
 interface RevealImageProps {
@@ -10,19 +11,19 @@ interface RevealImageProps {
 export default function RevealImage({
   src,
   alt = "image",
-  height = "500px",
+  height = "300px",
   background = "",
 }: RevealImageProps) {
   return (
     <div
       className="relative overflow-hidden bg-background w-full"
-      style={{ height }}
+      style={{ height, background }}
     >
       {/* IMAGE */}
       <img
         src={src}
         alt={alt}
-        className="h-[300px] w-full object-cover md:h-[400px] lg:h-[450px]"
+        className="w-full h-full object-cover block"
       />
 
       {/* REVEAL LAYER */}

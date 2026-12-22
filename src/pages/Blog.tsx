@@ -38,20 +38,19 @@ export default function BlogPage() {
     <div className="relative">
 
       {/* BLOG CONTENT */}
-      <div className="max-w-7xl mx-auto px-4 py-20 grid gap-24">
+      <div className="max-w-7xl mx-auto px-4 py-10 md:py-20 grid gap-16 md:gap-24">
 
         {blogs.map((blog, index) => (
           <div
             key={blog.id}
-            className="grid lg:grid-cols-2 gap-12 items-center"
-          >
+            className="grid grid-cols-1 lg:grid-cols-2 gap-y-3 lg:gap-y-12 gap-x-12 items-start"          >
 
             {/* IMAGE */}
             <div
-              className={`overflow-hidden ${
-                index % 2 !== 0 ? "lg:order-2" : ""
-              }`}
-            >
+  className={`overflow-hidden w-full leading-none ${
+    index % 2 !== 0 ? "lg:order-2" : ""
+  }`}
+>
               <RevealImage
                 src={blog.image}
                 alt={blog.title}
@@ -60,26 +59,28 @@ export default function BlogPage() {
 
             {/* CONTENT */}
             <div
-              className={`max-w-2xl ${
-                index % 2 !== 0 ? "lg:order-1" : ""
-              }`}
-            >
-
+  className={`max-w-2xl w-full mt-0 pt-0 ${
+    index % 2 !== 0 ? "lg:order-1" : ""
+  }`}
+>
+              {/* DATE */}
               <ScrollHighlightText
                 variant="background-blue"
-                className="text-sm text-muted-foreground mb-10 p-3"
+                className="text-sm text-muted-foreground mb-4 md:mb-10 p-3"
               >
                 {blog.date}
               </ScrollHighlightText>
 
+              {/* TITLE */}
               <ScrollHighlightText
                 variant="background"
-                className="text-xl md:text-3xl font-[quicksand] font-medium leading-tight mb-6"
+                className="text-xl md:text-3xl font-[quicksand] font-medium leading-tight mb-4 md:mb-6"
               >
                 {blog.title}
               </ScrollHighlightText>
 
-              <p className="text-muted-foreground leading-8 text-lg font-[quicksand]">
+              {/* DESCRIPTION */}
+              <p className="text-muted-foreground leading-7 md:leading-8 text-base md:text-lg font-[quicksand]">
                 {blog.content}
               </p>
 
