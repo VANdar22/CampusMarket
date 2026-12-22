@@ -1,28 +1,27 @@
+
 import ScrollHighlightText from "@/components/ScrollHighlightText";
 import RevealImage from "@/components/RevealImage";
-
+import GradualBlur from "@/components/GradualBlur";
 
 const blogs = [
   {
     id: 1,
-    title: "Q1 2026 NYC Market Report",
-    date: "April 13, 2026",
+    title: "A Heartfelt Message of Appreciation from SMS HomeFinder",
+    date: "December 22, 2026",
     image:
-      "https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1600&auto=format&fit=crop",
+      "https://plus.unsplash.com/premium_photo-1733259823567-9b681f9dd76e?q=80&w=1170&auto=format&fit=crop",
     content:
-      "Q1 2026 saw strong rental demand, active sales, and shifting pricing across NYC. Buyers continued prioritizing modern living spaces, while developers focused on high-end apartments and mixed-use communities across the city.",
+      "As the year draws to a close, SMS HomeFinder wishes to express its heartfelt appreciation to everyone who has supported us, worked with us and believed in our brand. Every client, referral, recommendation, inspection and business relationship has contributed to our growth. We recognise that no organisation is perfect, and where we may have fallen short of expectations, we sincerely apologise. Your patience, understanding and continued trust mean everything to us. We are grateful to everyone who has been part of our journey and look forward to building even stronger relationships in the coming year. Thank you for being part of the SMS HomeFinder story."
   },
-
   {
     id: 2,
-    title: "Modern Homes Continue To Rise In Demand",
-    date: "March 28, 2026",
+    title: "Celebrating Our Valued Clients and Business Partners: A Special Thank You",
+    date: "December 22, 2026",
     image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=2070&auto=format&fit=crop",
     content:
-      "Modern homes with open layouts, smart-home integrations, and energy-efficient systems are becoming increasingly popular among younger buyers and investors in urban locations.",
+      "At SMS HomeFinder, we understand that successful real estate relationships are built on trust, professionalism and mutual respect. We would like to specially acknowledge our valued clients and business partners for being part of our journey. Your trust, partnerships, referrals and continued support have been invaluable to us. Thank you for believing in us. Your Next Home. Your Best Move."
   },
-
   {
     id: 3,
     title: "Luxury Apartments Lead Urban Growth",
@@ -30,61 +29,81 @@ const blogs = [
     image:
       "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1600&auto=format&fit=crop",
     content:
-      "Luxury apartment developments continue expanding across major cities as demand for premium amenities, rooftop spaces, and co-working environments grows steadily.",
-  },
+      "Luxury apartment developments continue expanding across major cities as demand for premium amenities, rooftop spaces, and co-working environments grows steadily."
+  }
 ];
 
 export default function BlogPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-20 grid gap-24">
+    <div className="relative">
 
-      {blogs.map((blog, index) => (
-        <div
-          key={blog.id}
-          className="grid lg:grid-cols-2 gap-12 items-center"
-        >
+      {/* BLOG CONTENT */}
+      <div className="max-w-7xl mx-auto px-4 py-20 grid gap-24">
 
-          {/* IMAGE */}
+        {blogs.map((blog, index) => (
           <div
-            className={`overflow-hidden  ${
-              index % 2 !== 0
-                ? "lg:order-2"
-                : ""
-            }`}
-          >
-            <RevealImage
-              src={blog.image}
-              alt={blog.title}
-              height="350px"
-              
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div
-            className={`max-w-2xl ${
-              index % 2 !== 0
-                ? "lg:order-1"
-                : ""
-            }`}
+            key={blog.id}
+            className="grid lg:grid-cols-2 gap-12 items-center"
           >
 
-            <ScrollHighlightText variant="background-blue" className="text-sm text-muted-foreground mb-10 p-3">
-              {blog.date}
-            </ScrollHighlightText>
+            {/* IMAGE */}
+            <div
+              className={`overflow-hidden ${
+                index % 2 !== 0 ? "lg:order-2" : ""
+              }`}
+            >
+              <RevealImage
+                src={blog.image}
+                alt={blog.title}
+              />
+            </div>
 
-            <ScrollHighlightText variant="background" className="text-xl md:text-3xl font-[quicksand] font-medium leading-tight mb-6">
-              {blog.title}
-            </ScrollHighlightText>
+            {/* CONTENT */}
+            <div
+              className={`max-w-2xl ${
+                index % 2 !== 0 ? "lg:order-1" : ""
+              }`}
+            >
 
-            <p className="text-muted-foreground leading-8 text-lg font-[quicksand]">
-              {blog.content}
-            </p>
+              <ScrollHighlightText
+                variant="background-blue"
+                className="text-sm text-muted-foreground mb-10 p-3"
+              >
+                {blog.date}
+              </ScrollHighlightText>
+
+              <ScrollHighlightText
+                variant="background"
+                className="text-xl md:text-3xl font-[quicksand] font-medium leading-tight mb-6"
+              >
+                {blog.title}
+              </ScrollHighlightText>
+
+              <p className="text-muted-foreground leading-8 text-lg font-[quicksand]">
+                {blog.content}
+              </p>
+
+            </div>
 
           </div>
+        ))}
 
-        </div>
-      ))}
+      </div>
+
+      {/* GRADUAL BLUR */}
+      <GradualBlur
+        position="bottom"
+        height="3rem"
+        strength={1}
+        layers={8}
+        curve="linear"
+        exponential
+        tint="rgba(255, 255, 255, 0.6)"
+        opacity={1}
+        saturation={1}
+        hoverIntensity={1}
+        target="page"
+      />
 
     </div>
   );

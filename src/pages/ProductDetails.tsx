@@ -476,7 +476,7 @@ export default function PropertyDetails() {
         {/* RELATED PROPERTIES */}
         {relatedProperties.length > 0 && (
           <div>
-            <ScrollHighlightText className="text-2xl mb-4 font-medium font-[quicksand] uppercase">
+            <ScrollHighlightText className="md:test-xl  lg:text-2xl mb-4 font-medium font-[quicksand] uppercase">
               properties you may also like
             </ScrollHighlightText>
 

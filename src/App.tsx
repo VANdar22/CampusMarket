@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import ScrollToTop from "./components/ScrollToTop";
 import { Analytics } from "@vercel/analytics/react";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import WhatsAppButton from "@/components/WhatsappButton";
 
 import Index from "./pages/Index";
 import About from "./pages/About";
@@ -24,6 +25,8 @@ const AppLayout = ({ children }: { children: React.ReactNode }) => {
     <>
     <NavBar />
       {children}
+      <WhatsAppButton />
+
     </>
   );
 };
